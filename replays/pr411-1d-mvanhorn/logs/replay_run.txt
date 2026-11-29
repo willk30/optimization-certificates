@@ -1,0 +1,255 @@
+
+=== 1. fetch certificate data (data file only) ===
+sha256(data/c1d_upper_n819200.json.gz) = d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4
+SHA-256 matches PR #411: d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4
+Zenodo 10.5281/zenodo.24573271 copy: BYTE-IDENTICAL to the GitHub copy
+
+=== 2. build C verifier ===
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+
+=== 3. verifier #1: pure-stdlib Python Kronecker (3.9.6) ===
+IMPL=verify_kronecker.py (CPython 3.9.6, stdlib only)
+FILE_SHA256=d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4
+SHA256_MATCH=TRUE
+N=819200
+S=293206822196766257848
+MAX_ABS_V=72057594037927928
+KRONECKER_SLOT_BITS=136
+KRONECKER_SQUARE_SECONDS=72.76
+SUM_C_EQUALS_S2=TRUE
+MOD_M61_IDENTITY_POINTS=6
+MOD_M61_IDENTITY=TRUE
+MAX_C_SIGNED=76153003460651564837994918243666718
+MIN_C_SIGNED=-76153003460592817104971454841939651
+MAX_ABS_C=76153003460651564837994918243666718
+DECIDING_KNOT_M=244112
+DECIDING_KNOT_C=76153003460651564837994918243666718
+DECIDING_KNOT_T=-575087/1638400
+ARGMAX_COUNT=1
+DIRECT_KNOT_SUM=76153003460651564837994918243666718
+DIRECT_KNOT_SUM_MATCH=TRUE
+SCORE_NUM=1949516888592680059852669907037867980800
+SCORE_DEN=1343285009105095348743847474054775337361
+SCORE_DEC40_TRUNC=1.4513054752925889347083005816865275652405
+NEAR_MAX_ABS_1E-10_COUNT=735626
+NEAR_MAX_REL_1E-10_COUNT=736541
+NEAR_MAX_ABS_1E-10_SAMESIGN_COUNT=728020
+C_VECTOR_SHA256=ed34fa6b0095f4f37468a4f13995274173b13cb05881bf849017704aacb506ec
+BOUND=1451305475292589/1000000000000000
+SCORE_LT_BOUND=TRUE
+SCORE_LE_DECLARED_CLAIM=TRUE
+METADATA_CONSISTENT=TRUE
+ELAPSED_SECONDS=75.49
+VERDICT=ACCEPT
+wall_seconds=75.554
+
+=== 4. verifier #2: C99 4-prime NTT + Garner CRT ===
+IMPL=verify_c_ntt.c (C99, 4-prime NTT + Garner CRT, GMP 6.3.0)
+FILE_SHA256=d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4
+SHA256_MATCH=TRUE
+N=819200
+S=293206822196766257848
+MAX_ABS_V=72057594037927928
+NTT_PRIME_0=4611686018326724609
+NTT_PRIME_1=4611686018309947393
+NTT_PRIME_2=4611686018058289153
+NTT_PRIME_3=4611686017974403073
+NTT_LENGTH=2097152
+NTT_SECONDS=1.61
+SUM_C_EQUALS_S2=TRUE
+MAX_C_SIGNED=76153003460651564837994918243666718
+MIN_C_SIGNED=-76153003460592817104971454841939651
+MAX_ABS_C=76153003460651564837994918243666718
+DECIDING_KNOT_M=244112
+DECIDING_KNOT_C=76153003460651564837994918243666718
+DECIDING_KNOT_T=-575087/1638400
+ARGMAX_COUNT=1
+DIRECT_KNOT_SUM=76153003460651564837994918243666718
+DIRECT_KNOT_SUM_MATCH=TRUE
+SCORE_NUM=1949516888592680059852669907037867980800
+SCORE_DEN=1343285009105095348743847474054775337361
+SCORE_DEC40_TRUNC=1.4513054752925889347083005816865275652405
+NEAR_MAX_ABS_1E-10_COUNT=735626
+NEAR_MAX_REL_1E-10_COUNT=736541
+NEAR_MAX_ABS_1E-10_SAMESIGN_COUNT=728020
+C_VECTOR_SHA256=ed34fa6b0095f4f37468a4f13995274173b13cb05881bf849017704aacb506ec
+BOUND=1451305475292589/1000000000000000
+SCORE_LT_BOUND=TRUE
+SCORE_LE_DECLARED_CLAIM=TRUE
+METADATA_CONSISTENT=TRUE
+ELAPSED_SECONDS=2.10
+VERDICT=ACCEPT
+wall_seconds=2.334
+
+=== 5. bit-for-bit agreement of every shared quantity ===
+SAME  FILE_SHA256=d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4
+SAME  SHA256_MATCH=TRUE
+SAME  N=819200
+SAME  S=293206822196766257848
+SAME  MAX_ABS_V=72057594037927928
+SAME  SUM_C_EQUALS_S2=TRUE
+SAME  MAX_C_SIGNED=76153003460651564837994918243666718
+SAME  MIN_C_SIGNED=-76153003460592817104971454841939651
+SAME  MAX_ABS_C=76153003460651564837994918243666718
+SAME  DECIDING_KNOT_M=244112
+SAME  DECIDING_KNOT_C=76153003460651564837994918243666718
+SAME  DECIDING_KNOT_T=-575087/1638400
+SAME  ARGMAX_COUNT=1
+SAME  DIRECT_KNOT_SUM=76153003460651564837994918243666718
+SAME  DIRECT_KNOT_SUM_MATCH=TRUE
+SAME  SCORE_NUM=1949516888592680059852669907037867980800
+SAME  SCORE_DEN=1343285009105095348743847474054775337361
+SAME  SCORE_DEC40_TRUNC=1.4513054752925889347083005816865275652405
+SAME  NEAR_MAX_ABS_1E-10_COUNT=735626
+SAME  NEAR_MAX_REL_1E-10_COUNT=736541
+SAME  NEAR_MAX_ABS_1E-10_SAMESIGN_COUNT=728020
+SAME  C_VECTOR_SHA256=ed34fa6b0095f4f37468a4f13995274173b13cb05881bf849017704aacb506ec
+SAME  BOUND=1451305475292589/1000000000000000
+SAME  SCORE_LT_BOUND=TRUE
+SAME  SCORE_LE_DECLARED_CLAIM=TRUE
+SAME  METADATA_CONSISTENT=TRUE
+SAME  VERDICT=ACCEPT
+AGREEMENT: all 27 shared quantities identical
+
+=== 6. compare with every quantitative claim in PR #411 ===
+MATCH    kronecker_main.txt   N                          claimed=819200 computed=819200
+MATCH    kronecker_main.txt   MAX_ABS_V                  claimed=72057594037927928 computed=72057594037927928
+MATCH    kronecker_main.txt   S                          claimed=293206822196766257848 computed=293206822196766257848
+MATCH    kronecker_main.txt   SCORE_NUM                  claimed=1949516888592680059852669907037867980800 computed=1949516888592680059852669907037867980800
+MATCH    kronecker_main.txt   SCORE_DEN                  claimed=1343285009105095348743847474054775337361 computed=1343285009105095348743847474054775337361
+MATCH    kronecker_main.txt   DECIDING_KNOT_M            claimed=244112 computed=244112
+MATCH    kronecker_main.txt   ARGMAX_COUNT               claimed=1 computed=1
+MATCH    kronecker_main.txt   DECIDING_KNOT_C            claimed=76153003460651564837994918243666718 computed=76153003460651564837994918243666718
+MATCH    kronecker_main.txt   NEAR_MAX_ABS_1E-10_COUNT   claimed=735626 computed=735626
+MATCH    kronecker_main.txt   SCORE_LT_BOUND             claimed=TRUE computed=TRUE
+MATCH    c_ntt_main.txt       N                          claimed=819200 computed=819200
+MATCH    c_ntt_main.txt       MAX_ABS_V                  claimed=72057594037927928 computed=72057594037927928
+MATCH    c_ntt_main.txt       S                          claimed=293206822196766257848 computed=293206822196766257848
+MATCH    c_ntt_main.txt       SCORE_NUM                  claimed=1949516888592680059852669907037867980800 computed=1949516888592680059852669907037867980800
+MATCH    c_ntt_main.txt       SCORE_DEN                  claimed=1343285009105095348743847474054775337361 computed=1343285009105095348743847474054775337361
+MATCH    c_ntt_main.txt       DECIDING_KNOT_M            claimed=244112 computed=244112
+MATCH    c_ntt_main.txt       ARGMAX_COUNT               claimed=1 computed=1
+MATCH    c_ntt_main.txt       DECIDING_KNOT_C            claimed=76153003460651564837994918243666718 computed=76153003460651564837994918243666718
+MATCH    c_ntt_main.txt       NEAR_MAX_ABS_1E-10_COUNT   claimed=735626 computed=735626
+MATCH    c_ntt_main.txt       SCORE_LT_BOUND             claimed=TRUE computed=TRUE
+CLAIMS: ALL MATCH
+
+=== 7. off-knot bridge + red-team controls (both verifiers) ===
+== Part A: small-N exact bridge from the definition ==
+PASS  A: 60 random small step functions: knot values, off-knot linearity, support, int(f*f)=(int f)^2, sup-at-knots, closed form 2N max|c|/S^2
+PASS  A: constant f gives exactly 2
+== Part B: full-size off-knot bridge on the real certificate ==
+PASS  B: both verifiers name the same deciding knot
+PASS  B: independent direct sum c_{m*} equals both verifiers' DECIDING_KNOT_C
+PASS  B: overlap-integrated f*f at the deciding knot equals h*c_{m*}
+PASS  B: 10 off-knot points: exact overlap integral == linear interpolation of knot values
+PASS  B: on both pieces adjacent to t*, |f*f| off-knot is strictly below |f*f(t*)|
+PASS  B: |f*f(t*)|/(int f)^2 from the definition equals both verifiers' exact score
+INFO  exact margin bound - score = 87705361047616361504793204012658117629/1343285009105095348743847474054775337361000000000000000 ~ 6.529170e-17
+PASS  B: score < 1451305475292589/10^15 (strict)
+PASS  B: 46 c_m spot-checked by direct summation against the Kronecker dump
+PASS  B: dumped c-vector hash equals both verifiers' C_VECTOR_SHA256
+INFO  Part B took 5.6s
+== Part C: red-team / negative controls (both verifiers) ==
+INFO  C23 perturbation v[244112] += 1000000000000: score' >= 1.451307115690624 (> bound: True)
+PASS  C: C23 perturbation provably exceeds the bound
+INFO  ran 77 controls x 2 verifiers in 83.8s
+C01   ACCEPT py=ACCEPT c=ACCEPT ok       original certificate, correct SHA-256
+C02   REJECT py=REJECT c=REJECT ok       original certificate, corrupted expected SHA-256
+C03   REJECT py=REJECT c=REJECT ok       tampered bound 1451305475292588/10^15
+C04   REJECT py=REJECT c=REJECT ok       JSON claim tampered to 1.451305475292588
+C05   REJECT py=REJECT c=REJECT ok       height v[122056] +1, metadata unchanged
+C06   REJECT py=REJECT c=REJECT ok       height v[0] -1, metadata unchanged
+C07   REJECT py=REJECT c=REJECT ok       zero sum (v=[3,-1,-2])
+C08   REJECT py=REJECT c=REJECT ok       all-zero heights (n=4)
+C09   REJECT py=REJECT c=REJECT ok       wrong length: last entry dropped, n=819200
+C10   REJECT py=REJECT c=REJECT ok       wrong length: extra 0 appended, n=819200
+C11   REJECT py=REJECT c=REJECT ok       declared n = 819201
+C12   REJECT py=REJECT c=REJECT ok       v[5] replaced by its float64 value
+C13   REJECT py=REJECT c=REJECT ok       integer-valued float token 12345.0
+C14   REJECT py=REJECT c=REJECT ok       string entry "123"
+C15   REJECT py=REJECT c=REJECT ok       boolean entry true
+C16   REJECT py=REJECT c=REJECT ok       null entry
+C17   REJECT py=REJECT c=REJECT ok       exponent token 1e3
+C18   REJECT py=REJECT c=REJECT ok       truncated gzip payload (first half)
+C19   REJECT py=REJECT c=REJECT ok       gzip trailer (CRC32+ISIZE) removed
+C20   REJECT py=REJECT c=REJECT ok       one byte flipped mid-stream
+C21   REJECT py=REJECT c=REJECT ok       sign-flipped vector, stale metadata
+C22   ACCEPT py=ACCEPT c=ACCEPT ok       sign-flipped vector, consistent metadata (C(-f)=C(f): valid)
+C23   REJECT py=REJECT c=REJECT ok       v[244112] += 1000000000000 toward the deciding knot, metadata stripped
+C24   ACCEPT py=ACCEPT c=ACCEPT ok       original heights, metadata stripped (only n, v_int)
+C25   ACCEPT py=ACCEPT c=ACCEPT ok       tiny v=[1], bound 2000000001/10^9
+C26   REJECT py=REJECT c=REJECT ok       tiny v=[1], bound exactly 2/1 (strict inequality)
+C27   REJECT py=REJECT c=REJECT ok       duplicate key n
+C28   REJECT py=REJECT c=REJECT ok       declared score_num + 1
+C29   REJECT py=REJECT c=REJECT ok       declared max_abs_v - 1
+R00a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=15 |v|<=9: bound = brute+1e-30
+R00b  REJECT py=REJECT c=REJECT ok       random N=15: bound = brute score exactly
+R01a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=9: bound = brute+1e-30
+R01b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R02a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=17 |v|<=1099511627776: bound = brute+1e-30
+R02b  REJECT py=REJECT c=REJECT ok       random N=17: bound = brute score exactly
+R03a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=24 |v|<=9: bound = brute+1e-30
+R03b  REJECT py=REJECT c=REJECT ok       random N=24: bound = brute score exactly
+R04a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R04b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R05a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=17 |v|<=2305843009213693952: bound = brute+1e-30
+R05b  REJECT py=REJECT c=REJECT ok       random N=17: bound = brute score exactly
+R06a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=6 |v|<=1099511627776: bound = brute+1e-30
+R06b  REJECT py=REJECT c=REJECT ok       random N=6: bound = brute score exactly
+R07a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=21 |v|<=1000000: bound = brute+1e-30
+R07b  REJECT py=REJECT c=REJECT ok       random N=21: bound = brute score exactly
+R08a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=1 |v|<=2305843009213693952: bound = brute+1e-30
+R08b  REJECT py=REJECT c=REJECT ok       random N=1: bound = brute score exactly
+R09a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=11 |v|<=9: bound = brute+1e-30
+R09b  REJECT py=REJECT c=REJECT ok       random N=11: bound = brute score exactly
+R10a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=16 |v|<=1099511627776: bound = brute+1e-30
+R10b  REJECT py=REJECT c=REJECT ok       random N=16: bound = brute score exactly
+R11a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=8 |v|<=9: bound = brute+1e-30
+R11b  REJECT py=REJECT c=REJECT ok       random N=8: bound = brute score exactly
+R12a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=13 |v|<=1000000: bound = brute+1e-30
+R12b  REJECT py=REJECT c=REJECT ok       random N=13: bound = brute score exactly
+R13a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R13b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R14a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=1099511627776: bound = brute+1e-30
+R14b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R15a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=4 |v|<=1099511627776: bound = brute+1e-30
+R15b  REJECT py=REJECT c=REJECT ok       random N=4: bound = brute score exactly
+R16a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=3 |v|<=1099511627776: bound = brute+1e-30
+R16b  REJECT py=REJECT c=REJECT ok       random N=3: bound = brute score exactly
+R17a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=20 |v|<=9: bound = brute+1e-30
+R17b  REJECT py=REJECT c=REJECT ok       random N=20: bound = brute score exactly
+R18a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=14 |v|<=1099511627776: bound = brute+1e-30
+R18b  REJECT py=REJECT c=REJECT ok       random N=14: bound = brute score exactly
+R19a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=15 |v|<=2305843009213693952: bound = brute+1e-30
+R19b  REJECT py=REJECT c=REJECT ok       random N=15: bound = brute score exactly
+R20a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=9: bound = brute+1e-30
+R20b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R21a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=1099511627776: bound = brute+1e-30
+R21b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R22a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R22b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R23a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=2 |v|<=1000000: bound = brute+1e-30
+R23b  REJECT py=REJECT c=REJECT ok       random N=2: bound = brute score exactly
+PASS  C: 29 named controls (25 must-reject, 4 must-accept): both verifiers give the expected verdict
+PASS  C: 48 random small differential controls: both verifiers match brute-force overlap-integral score exactly and enforce the strict bound
+INFO  total 99.4s
+BRIDGE_AND_CONTROLS=PASS
+wall_seconds=99.534
+
+=== 8. SHA256SUMS ===
+5d9a287811c6fc0d911eac97843156312eb051f4b297867bc5716dc780db4180  verify_kronecker.py
+fbfde4c4f2e6a7afb93ddf7754f26325e2665ff4a88e35d66a2b2dac1db04068  verify_c_ntt.c
+b3d39fc31947c1f016b48c06940dfe21754974944fb5df8623763f9af1166696  verify_bridge_and_controls.py
+4af93e08eeb9aa9676a6ed0d94e28180ea930dace85be6d367724707fed16115  replay.sh
+d6cad1be8a0d898be77a51ea0e27267770ab8f34f7db8f88702349dbaf4dd7a4  data/c1d_upper_n819200.json.gz
+ecc19b1957a176c0ae1daabd88c3836d3722e240aac8f9fdc77ed62969a8ab9f  logs/kronecker_main.txt
+3a035b693b1ff07d560e44c35e0c45b33a8198665855211124a5f155c8165e70  logs/c_ntt_main.txt
+0aa9156acc7d46efff65563594225eab7a16f17d14ee9e6da438aabb59552545  logs/agreement.txt
+f0bf681ad43544a4182154abe7692c5c250c4de45c7d80a8c1ce2375fe3a8915  logs/claims_check.txt
+b3e11203abe718e4d824b0e39af308a6884bce8466919d28d0e1cd1a67ad927a  logs/bridge_controls.txt
+9a8b5e0e280956cd21197403f2a3aecc472775205b1b0b0a129b33863e29ec92  logs/controls/controls_table.md
+
+=== VERDICT ===
+python=ACCEPT c=ACCEPT agreement=1 claims_rc=0 bridge_controls=PASS
+REPLAY VERDICT: HOLDS

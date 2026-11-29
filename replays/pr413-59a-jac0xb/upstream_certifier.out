@@ -1,0 +1,20 @@
+==============================================================================
+EXACT INTEGER CERTIFICATION OF NEW WORLD RECORD ON C_59a (BIDISC BOHR RADIUS)
+==============================================================================
+[PASS] Exact algebraic Schur positivity identity verified identically in Z[x1,y1,x2,y2,L,T].
+[PASS] Herglotz cert (L=1000000000, T=1226959270, N=44): r=3028252794909876/10000000000000000
+       Cross-checked vs independent Fraction series div up to degree 14.
+       Exact integer LB: Phi_N(r) - 1 >= 27290959840691032142430335356 / 10^45 (> 0 STRICTLY!)
+[PASS] Explicit Finite Schur f_S cert (L=1000000000, T=1226959270, S=10^20, N=44): r=3028252794909876/10000000000000000
+       Cross-checked vs independent Fraction series div of (S*Q-P)/(S*Q+P) up to degree 12.
+       Exact integer LB: B_{r,N}(f_S) - 1 >= 54547789865743226938261434128 / (100000000000000000001 * 10^45) (> 0 STRICTLY!)
+[PASS] Herglotz cert (L=1000000000000, T=1226959270039, N=56): r=302825279490987594822/1000000000000000000000
+       Cross-checked vs independent Fraction series div up to degree 14.
+       Exact integer LB: Phi_N(r) - 1 >= 873864528328380506700967 / 10^45 (> 0 STRICTLY!)
+[PASS] Explicit Finite Schur f_S cert (L=1000000000000, T=1226959270039, S=10^25, N=56): r=302825279490987594822/1000000000000000000000
+       Cross-checked vs independent Fraction series div of (S*Q-P)/(S*Q+P) up to degree 12.
+       Exact integer LB: B_{r,N}(f_S) - 1 >= 1747387758500372897775262 / (10000000000000000000000001 * 10^45) (> 0 STRICTLY!)
+
+[VERIFIED] Exact witness JSON matches /Users/willk30/.t3/scratch/2026-11-26-find-some-open-problems-that-63ce066d/replays/pr413_59a_jac0xb/upstream_lean/c59a_world_record_cert.json byte-for-byte
+ALL CHECKS PASSED 100% IN EXACT INTEGER ARITHMETIC.
+python3 -I upstream_lean/certify_c59a_world_record.py  0.27s user 0.01s system 98% cpu 0.287 total

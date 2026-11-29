@@ -1,0 +1,208 @@
+== Layer 1a: verify_stdlib.py (pure stdlib, zero floats)
+==============================================================================
+verify_stdlib.py  (pure stdlib, exact integers/Fractions, zero floats)
+==============================================================================
+[a] identity 4Re(conj(Q)P) == 2(L^2+T^2)((1-|z|^2)|1-w|^2+(1-|w|^2)|1+z|^2): EXACT (polynomial in Z[x1,y1,x2,y2,L,T])
+[a] identity |SQ+P|^2 - |SQ-P|^2 == 4 S Re(conj(Q)P): EXACT (polynomial in Z[x1,y1,x2,y2,L,T,S])
+[a] positivity: on D^2, 1-|z|^2>0, 1-|w|^2>0, |1-w|^2>0 (w!=1), |1+z|^2>=0, so form>0; with L^2+T^2>0, Re(conj(Q)P)>0.
+[a] => Q!=0, Re(P/Q)>0 (Herglotz); for S>0: |SQ-P|<|SQ+P| so SQ+P!=0 and |f_S|<1 (f_S holomorphic Schur on D^2).
+[a:main] exact grid check |f_S|<1 at rational points of D^2 (S=10000000000000000000000000): True
+[a:compact] exact grid check |f_S|<1 at rational points of D^2 (S=100000000000000000000): True
+[b:main] L=1000000000000 T=1226959270039 N=56 r=302825279490987594822/1000000000000000000000
+[b:main] h00 = P00/Q00 = 1 exactly: True;  Q*H == P (all j+k<=56): True
+[b:main] |h10| = |h01| = 1 exactly: True
+[b:main] sum_(1<=j+k<=56) |h_jk| r^(j+k) in [LB, UB] with scale M=10^60:
+[b:main]   SUM_LB=1000000000000000000000873864528328380506701776208974747280076
+[b:main]   SUM_UB=1000000000000000000000873864528328380506701776208974747281726
+[b:main]   margin (sum-1) >= +8.738645283283e-22  (exact LB numerator 873864528328380506701776208974747280076 / 10^60)
+[b:main]   margin (sum-1) <= +8.738645283283e-22
+[b:main] Herglotz criterion sum > h00 = 1: PASS
+[b:compact] L=1000000000 T=1226959270 N=44 r=3028252794909876/10000000000000000
+[b:compact] h00 = P00/Q00 = 1 exactly: True;  Q*H == P (all j+k<=44): True
+[b:compact] |h10| = |h01| = 1 exactly: True
+[b:compact] sum_(1<=j+k<=44) |h_jk| r^(j+k) in [LB, UB] with scale M=10^60:
+[b:compact]   SUM_LB=1000000000000000027290959840691032142430335873127977299521659
+[b:compact]   SUM_UB=1000000000000000027290959840691032142430335873127977299522691
+[b:compact]   margin (sum-1) >= +2.729095984069e-17  (exact LB numerator 27290959840691032142430335873127977299521659 / 10^60)
+[b:compact]   margin (sum-1) <= +2.729095984069e-17
+[b:compact] Herglotz criterion sum > h00 = 1: PASS
+[c:main] f_S explicit, S=10000000000000000000000000, N=56, r=302825279490987594822/1000000000000000000000
+[c:main] f_00 = (S-1)/(S+1) exactly: True
+[c:main] sum_(0<=j+k<=56) |f_jk| r^(j+k) in [LB, UB], scale M=10^100:
+[c:main]   SUM_LB=10000000000000000000000000000000000000000000001747387758500372897776932829815055117959835841994626001
+[c:main]   SUM_UB=10000000000000000000000000000000000000000000001747387758500372897776932829815055117959835841994627654
+[c:main]   margin (sum-1) >= +1.747387758500e-46
+[c:main]   margin (sum-1) <= +1.747387758500e-46
+[c:main] Bohr sum > 1 (with S>0 => Schur by [a]): PASS
+[c:compact] f_S explicit, S=100000000000000000000, N=44, r=3028252794909876/10000000000000000
+[c:compact] f_00 = (S-1)/(S+1) exactly: True
+[c:compact] sum_(0<=j+k<=44) |f_jk| r^(j+k) in [LB, UB], scale M=10^100:
+[c:compact]   SUM_LB=10000000000000000000000000000000000005454778986574322693771595728433280137237520955802164365504097324
+[c:compact]   SUM_UB=10000000000000000000000000000000000005454778986574322693771595728433280137237520955802164365504098359
+[c:compact]   margin (sum-1) >= +5.454778986574e-37
+[c:compact]   margin (sum-1) <= +5.454778986574e-37
+[c:compact] Bohr sum > 1 (with S>0 => Schur by [a]): PASS
+[x:main] rigorous bracket of root r_H(L,T) of sum_(n>=1) a_n r^n = 1 for main (L,T):
+[x:main]   0.302825279490987594821834194338 <= r_H <= 0.302825279490987594821834194339
+[x:main]   claimed r = 0.302825279490987594822;  r - r_H_upper = +1.658056608615e-22
+==============================================================================
+VERDICT verify_stdlib: ALL CHECKS PASS
+== Layer 1b: verify_c_gmp.c (C99 + GMP, different algorithm)
+[C herglotz L=1000000000000 T=1226959270039 N=56] h00==1: true
+[C herglotz L=1000000000000 T=1226959270039 N=56] SUM_LB=1000000000000000000000873864528328380506701776208974747280076
+[C herglotz L=1000000000000 T=1226959270039 N=56] SUM_UB=1000000000000000000000873864528328380506701776208974747281726
+[C herglotz L=1000000000000 T=1226959270039 N=56] MARGIN_LB_NUM=873864528328380506701776208974747280076 (over M)
+[C herglotz L=1000000000000 T=1226959270039 N=56] VERDICT=PASS(sum>1)
+[C herglotz L=1000000000 T=1226959270 N=44] h00==1: true
+[C herglotz L=1000000000 T=1226959270 N=44] SUM_LB=1000000000000000027290959840691032142430335873127977299521659
+[C herglotz L=1000000000 T=1226959270 N=44] SUM_UB=1000000000000000027290959840691032142430335873127977299522691
+[C herglotz L=1000000000 T=1226959270 N=44] MARGIN_LB_NUM=27290959840691032142430335873127977299521659 (over M)
+[C herglotz L=1000000000 T=1226959270 N=44] VERDICT=PASS(sum>1)
+[C schur L=1000000000000 T=1226959270039 S=10000000000000000000000000 N=56] SUM_LB=10000000000000000000000000000000000000000000001747387758500372897776932829815055117959835841994626001
+[C schur L=1000000000000 T=1226959270039 S=10000000000000000000000000 N=56] SUM_UB=10000000000000000000000000000000000000000000001747387758500372897776932829815055117959835841994627654
+[C schur L=1000000000000 T=1226959270039 S=10000000000000000000000000 N=56] MARGIN_LB_NUM=1747387758500372897776932829815055117959835841994626001 (over M)
+[C schur L=1000000000000 T=1226959270039 S=10000000000000000000000000 N=56] VERDICT=PASS(sum>1)
+[C schur L=1000000000 T=1226959270 S=100000000000000000000 N=44] SUM_LB=10000000000000000000000000000000000005454778986574322693771595728433280137237520955802164365504097324
+[C schur L=1000000000 T=1226959270 S=100000000000000000000 N=44] SUM_UB=10000000000000000000000000000000000005454778986574322693771595728433280137237520955802164365504098359
+[C schur L=1000000000 T=1226959270 S=100000000000000000000 N=44] MARGIN_LB_NUM=5454778986574322693771595728433280137237520955802164365504097324 (over M)
+[C schur L=1000000000 T=1226959270 S=100000000000000000000 N=44] VERDICT=PASS(sum>1)
+VERDICT verify_c_gmp: ALL CHECKS PASS
+== Layer 1c: Python vs C integer agreement (SUM_LB / SUM_UB, all 4 cases)
+EXACT AGREEMENT: 8 bound integers identical
+== Layer 1d: red-team controls
+==============================================================================
+controls.py -- red-team negative controls (zero floats)
+==============================================================================
+B01 [OK ] expect PASS got PASS: baseline main Herglotz -- margin >= +8.738645283283e-22
+B02 [OK ] expect PASS got PASS: baseline main Schur S=10^25 -- margin >= +1.747387758500e-46
+B03 [OK ] expect PASS got PASS: baseline compact Herglotz -- margin >= +2.729095984069e-17
+B04 [OK ] expect PASS got PASS: baseline compact Schur S=10^20 -- margin >= +5.454778986574e-37
+------------------------------------------------------------------------------
+C01 [OK ] expect FAIL got FAIL: main Herglotz, r = ...821/10^21 (10^-21 below claim, below r*) -- sum < 1 proven: sum-1 <= -4.396550034859e-21
+C02 [OK ] expect FAIL got FAIL: main finite Schur S=10^25, r = ...821/10^21 -- sum < 1 proven: sum-1 <= -8.793441367875e-46
+C03 [OK ] expect FAIL got FAIL: compact Herglotz, r = 3028252794909875/10^16 (below r*) -- sum < 1 proven: sum-1 <= -4.997504964779e-16
+C04 [OK ] expect FAIL got FAIL: compact finite Schur S=10^20, r = 3028252794909875/10^16 -- sum < 1 proven: sum-1 <= -9.995351227714e-36
+C05 [OK ] expect FAIL got FAIL: main Herglotz truncated at N=20 -- sum < 1 proven: sum-1 <= -1.291137015444e-10
+C06 [OK ] expect FAIL got FAIL: main finite Schur truncated at N=20 -- sum < 1 proven: sum-1 <= -2.582274030889e-35
+C07 [OK ] expect FAIL got FAIL: main Herglotz truncated at N=40 -- sum < 1 proven: sum-1 <= -6.417925907010e-21
+C08 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed +10^9 (T/L off by 1e-3) -- sum < 1 proven: sum-1 <= -3.666509985330e-8
+C09 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed -10^9 -- sum < 1 proven: sum-1 <= -3.672443930991e-8
+C10 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed +10^6 (T/L off by 1e-6) -- sum < 1 proven: sum-1 <= -3.669470929643e-14
+C11 [OK ] expect FAIL got FAIL: main finite Schur, T perturbed +10^6 -- sum < 1 proven: sum-1 <= -7.338941859321e-39
+C12 [OK ] expect FAIL got FAIL: main Herglotz, L and T swapped (T/L -> L/T) -- sum < 1 proven: sum-1 <= -8.816193429739e-3
+C13 [OK ] expect FAIL got FAIL: main Herglotz, T = 0 (degenerate P/Q = U/V) -- sum < 1 proven: sum-1 <= -1.312786577519e-1
+C14 [OK ] expect FAIL got FAIL: flipped sign in P: P = LU - iTV -- normalization h00 = P00/Q00 != 1
+C15 [OK ] expect FAIL got FAIL: flipped sign in P: f_S Schur property -- not Schur: exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2') with |num|^2-|den|^2 = 6870676152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C16 [OK ] expect FAIL got FAIL: flipped sign in Q: Q = LV - iTU -- normalization h00 = P00/Q00 != 1
+C17 [OK ] expect FAIL got FAIL: flipped sign in Q: f_S Schur property -- not Schur: exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2') with |num|^2-|den|^2 = 6870676152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C18 [OK ] expect FAIL got FAIL: negative S = -10^25 -- S<=0: not Schur; exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2'): |num|^2-|den|^2 = 34058176152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C19 [OK ] expect FAIL got FAIL: S = 0 -- S<=0: not Schur; exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2'): |num|^2-|den|^2 = 0 (>= 0, so |f| >= 1)
+C20 [OK ] expect FAIL got FAIL: S too small: S = 10^3 at claimed r (second-order term dominates) -- sum < 1 proven: sum-1 <= -3.403107748637e-6
+C21 [OK ] expect FAIL got FAIL: S = 10^20 at main r (margin 8.7e-22 too small for O(1/S^2)) -- sum < 1 proven: sum-1 <= -3.238208658215e-40
+C22 [OK ] expect FAIL got FAIL: main Herglotz, r = 3/10 -- sum < 1 proven: sum-1 <= -1.481290345173e-2
+X01 [OK ] exact identity for flipped P: 4Re(conj(Q)P') == 2(L^2-T^2)*form (negative since T>L): True
+------------------------------------------------------------------------------
+Informational: rigorous root brackets r_H(L,T) (sum_{n>=1}|h| r^n = 1), L = 10^12:
+   T = T0-10000: r_H in [0.302825279490987595518102293, 0.302825279490987595518102293]
+   T = T0-100: r_H in [0.302825279490987594821904095, 0.302825279490987594821904095]
+   T = T0+0: r_H in [0.302825279490987594821834194, 0.302825279490987594821834194]
+   T = T0+100: r_H in [0.302825279490987594821903541, 0.302825279490987594821903541]
+   T = T0+10000: r_H in [0.302825279490987595518046857, 0.302825279490987595518046857]
+==============================================================================
+22/22 must-fail controls rejected; baselines accepted.
+VERDICT controls: ALL CONTROLS BEHAVE AS EXPECTED
+== Layer 2a: upstream clone + pinned commit
+== Layer 2b: SHA-256 vs PR #413
+OK C59a.lean 1eec9f2a811ccc1c6dc8ae261a5c99cfb572f93f3f7f2c4fb3708c4fea80d08a
+OK c59a_world_record_cert.json e47a1534f2d0ec46c1f618c7e0d88b5930c6e9719ea56b6cca7a46cac65192b5
+OK certify_c59a_world_record.py b778a3219ac9428f817db51f697fc9a8a2a31387205e1f079e2c1d9bd2362420
+OK ProofAudit.lean 7e216276b986ec9f5ca9e47469743bf04e6a6a73f19613a9dea7834b492d138e
+.github/workflows/verify.yml: OK
+.gitignore: OK
+C59a.lean: OK
+ProofAudit.lean: OK
+README.md: OK
+VERIFICATION.md: OK
+c59a_world_record_cert.json: OK
+certify_c59a_world_record.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+== Layer 2c: forbidden-construct scan on upstream Lean sources (comments stripped)
+upstream_lean/C59a.lean code hits: [] | set_option keys: ['maxRecDepth']
+(raw grep incl. comments, for the record:)
+42:/-- Finite rectangular partial sums of the absolute Bohr series. -/
+1736:Both certificates are verified purely inside Lean 4's kernel (`decide`, ZERO `native_decide`,
+1737:ZERO `sorry`, ZERO extra axioms beyond `{propext, Classical.choice, Quot.sound}`).
+== Layer 2d: upstream witness tables == my clean-room floor tables
+upstream rows56/rows44 identical to my independent floor tables: True
+== Layer 2e: definitions vs Patel [P2026] (pinned 27464dce)
+BYTE-IDENTICAL definition block
+== Layer 2f: lake build (Lean v4.33.1, Mathlib v4.33.1 @ 0df444a3)
+Build completed successfully (2035 jobs).
+== Layer 2g: upstream ProofAudit.lean
+'Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK THM Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16: axioms=[propext, Classical.choice, Quot.sound], hasSorry=false
+OK THM Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21: axioms=[propext, Classical.choice, Quot.sound], hasSorry=false
+OK DEF Optim.BohrRadius.unitBidisc: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.IsSchur: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.HasBidiscCoefficients: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.finiteMajorant: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.IsBohrAdmissible: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.bohrRadius: DefinitionSafety.safe
+C59A_PROOF_AUDIT_PASS
+== Layer 2h: my AuditCheck.lean
+bohrRadius_lt_302825279490987594822_div_10pow21 : bohrRadius < 302825279490987594822 / 10 ^ 21
+bohrRadius_lt_3028252794909876_div_10pow16 : bohrRadius < 3028252794909876 / 10 ^ 16
+@bohrRadius_lt_of_checkCert : ∀ {L T r_num r_den scale : ℕ} {rows : List (List ℕ)},
+  0 < L →
+    0 < T →
+      0 < r_num → 0 < r_den → 0 < scale → checkCert L T r_num r_den scale rows = true → bohrRadius < ↑r_num / ↑r_den
+bohrRadius_lt_of_finiteMajorant_gt_one : ∀ (f : ℂ × ℂ → ℂ) (coeff : ℕ → ℕ → ℂ) (R : ℝ) (N : ℕ),
+  0 < R → IsSchur f → HasBidiscCoefficients f coeff → 1 < finiteMajorant coeff R N → bohrRadius < R
+def Optim.BohrRadius.unitBidisc : Set (ℂ × ℂ) :=
+{p | ‖p.1‖ < 1 ∧ ‖p.2‖ < 1}
+def Optim.BohrRadius.IsSchur : (ℂ × ℂ → ℂ) → Prop :=
+fun f => AnalyticOn ℂ f unitBidisc ∧ ∀ p ∈ unitBidisc, ‖f p‖ ≤ 1
+def Optim.BohrRadius.HasBidiscCoefficients : (ℂ × ℂ → ℂ) → (ℕ → ℕ → ℂ) → Prop :=
+fun f coeff =>
+  ∃ radius,
+    0 < radius ∧
+      radius ≤ 1 ∧
+        ∀ (z w : ℂ), ‖z‖ < radius → ‖w‖ < radius → HasSum (fun i => coeff i.1 i.2 * z ^ i.1 * w ^ i.2) (f (z, w))
+def Optim.BohrRadius.finiteMajorant : (ℕ → ℕ → ℂ) → ℝ → ℕ → ℝ :=
+fun coeff radius N => ∑ j ∈ Finset.range (N + 1), ∑ k ∈ Finset.range (N + 1), ‖coeff j k‖ * radius ^ (j + k)
+def Optim.BohrRadius.IsBohrAdmissible : ℝ → Prop :=
+fun radius =>
+  ∀ (f : ℂ × ℂ → ℂ) (coeff : ℕ → ℕ → ℂ),
+    IsSchur f → HasBidiscCoefficients f coeff → ∀ (N : ℕ), finiteMajorant coeff radius N ≤ 1
+def Optim.BohrRadius.bohrRadius : ℝ :=
+sSup (insert 0 {radius | 0 < radius ∧ IsBohrAdmissible radius})
+'Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_of_checkCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_of_uC_diag_sum_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.isSchur_fSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.hasBidiscCoefficients_fSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_strong_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_strong_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_K2_lt_56_from_my_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_K2_lt_44_from_my_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_reject_below_rstar' depends on axioms: [propext]
+'audit_reject_table_at_lower_r' depends on axioms: [propext]
+'audit_reject_truncated' depends on axioms: [propext]
+'audit_reject_perturbed_T' depends on axioms: [propext]
+axiom sets all within {propext, Classical.choice, Quot.sound}: True
+== Layer 2i: leanchecker replay of module C59a
+leanchecker C59a: OK
+== Layer 2j: upstream stdlib certifier (read-only compare mode)
+
+[VERIFIED] Exact witness JSON matches /Users/willk30/.t3/scratch/2026-11-26-find-some-open-problems-that-63ce066d/replays/pr413_59a_jac0xb/upstream_lean/c59a_world_record_cert.json byte-for-byte
+ALL CHECKS PASSED 100% IN EXACT INTEGER ARITHMETIC.
+REPLAY COMPLETE: HOLDS
+./replay.sh  10.78s user 10.48s system 99% cpu 21.452 total

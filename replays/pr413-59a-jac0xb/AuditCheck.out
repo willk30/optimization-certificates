@@ -1,0 +1,42 @@
+bohrRadius_lt_302825279490987594822_div_10pow21 : bohrRadius < 302825279490987594822 / 10 ^ 21
+bohrRadius_lt_3028252794909876_div_10pow16 : bohrRadius < 3028252794909876 / 10 ^ 16
+@bohrRadius_lt_of_checkCert : ∀ {L T r_num r_den scale : ℕ} {rows : List (List ℕ)},
+  0 < L →
+    0 < T →
+      0 < r_num → 0 < r_den → 0 < scale → checkCert L T r_num r_den scale rows = true → bohrRadius < ↑r_num / ↑r_den
+bohrRadius_lt_of_finiteMajorant_gt_one : ∀ (f : ℂ × ℂ → ℂ) (coeff : ℕ → ℕ → ℂ) (R : ℝ) (N : ℕ),
+  0 < R → IsSchur f → HasBidiscCoefficients f coeff → 1 < finiteMajorant coeff R N → bohrRadius < R
+def Optim.BohrRadius.unitBidisc : Set (ℂ × ℂ) :=
+{p | ‖p.1‖ < 1 ∧ ‖p.2‖ < 1}
+def Optim.BohrRadius.IsSchur : (ℂ × ℂ → ℂ) → Prop :=
+fun f => AnalyticOn ℂ f unitBidisc ∧ ∀ p ∈ unitBidisc, ‖f p‖ ≤ 1
+def Optim.BohrRadius.HasBidiscCoefficients : (ℂ × ℂ → ℂ) → (ℕ → ℕ → ℂ) → Prop :=
+fun f coeff =>
+  ∃ radius,
+    0 < radius ∧
+      radius ≤ 1 ∧
+        ∀ (z w : ℂ), ‖z‖ < radius → ‖w‖ < radius → HasSum (fun i => coeff i.1 i.2 * z ^ i.1 * w ^ i.2) (f (z, w))
+def Optim.BohrRadius.finiteMajorant : (ℕ → ℕ → ℂ) → ℝ → ℕ → ℝ :=
+fun coeff radius N => ∑ j ∈ Finset.range (N + 1), ∑ k ∈ Finset.range (N + 1), ‖coeff j k‖ * radius ^ (j + k)
+def Optim.BohrRadius.IsBohrAdmissible : ℝ → Prop :=
+fun radius =>
+  ∀ (f : ℂ × ℂ → ℂ) (coeff : ℕ → ℕ → ℂ),
+    IsSchur f → HasBidiscCoefficients f coeff → ∀ (N : ℕ), finiteMajorant coeff radius N ≤ 1
+def Optim.BohrRadius.bohrRadius : ℝ :=
+sSup (insert 0 {radius | 0 < radius ∧ IsBohrAdmissible radius})
+'Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_of_checkCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_of_uC_diag_sum_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.isSchur_fSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.hasBidiscCoefficients_fSchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_strong_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_strong_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_K2_lt_56_from_my_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_K2_lt_44_from_my_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audit_reject_below_rstar' depends on axioms: [propext]
+'audit_reject_table_at_lower_r' depends on axioms: [propext]
+'audit_reject_truncated' depends on axioms: [propext]
+'audit_reject_perturbed_T' depends on axioms: [propext]

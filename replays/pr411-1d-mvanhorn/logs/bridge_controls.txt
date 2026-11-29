@@ -1,0 +1,100 @@
+== Part A: small-N exact bridge from the definition ==
+PASS  A: 60 random small step functions: knot values, off-knot linearity, support, int(f*f)=(int f)^2, sup-at-knots, closed form 2N max|c|/S^2
+PASS  A: constant f gives exactly 2
+== Part B: full-size off-knot bridge on the real certificate ==
+PASS  B: both verifiers name the same deciding knot
+PASS  B: independent direct sum c_{m*} equals both verifiers' DECIDING_KNOT_C
+PASS  B: overlap-integrated f*f at the deciding knot equals h*c_{m*}
+PASS  B: 10 off-knot points: exact overlap integral == linear interpolation of knot values
+PASS  B: on both pieces adjacent to t*, |f*f| off-knot is strictly below |f*f(t*)|
+PASS  B: |f*f(t*)|/(int f)^2 from the definition equals both verifiers' exact score
+INFO  exact margin bound - score = 87705361047616361504793204012658117629/1343285009105095348743847474054775337361000000000000000 ~ 6.529170e-17
+PASS  B: score < 1451305475292589/10^15 (strict)
+PASS  B: 46 c_m spot-checked by direct summation against the Kronecker dump
+PASS  B: dumped c-vector hash equals both verifiers' C_VECTOR_SHA256
+INFO  Part B took 5.6s
+== Part C: red-team / negative controls (both verifiers) ==
+INFO  C23 perturbation v[244112] += 1000000000000: score' >= 1.451307115690624 (> bound: True)
+PASS  C: C23 perturbation provably exceeds the bound
+INFO  ran 77 controls x 2 verifiers in 83.8s
+C01   ACCEPT py=ACCEPT c=ACCEPT ok       original certificate, correct SHA-256
+C02   REJECT py=REJECT c=REJECT ok       original certificate, corrupted expected SHA-256
+C03   REJECT py=REJECT c=REJECT ok       tampered bound 1451305475292588/10^15
+C04   REJECT py=REJECT c=REJECT ok       JSON claim tampered to 1.451305475292588
+C05   REJECT py=REJECT c=REJECT ok       height v[122056] +1, metadata unchanged
+C06   REJECT py=REJECT c=REJECT ok       height v[0] -1, metadata unchanged
+C07   REJECT py=REJECT c=REJECT ok       zero sum (v=[3,-1,-2])
+C08   REJECT py=REJECT c=REJECT ok       all-zero heights (n=4)
+C09   REJECT py=REJECT c=REJECT ok       wrong length: last entry dropped, n=819200
+C10   REJECT py=REJECT c=REJECT ok       wrong length: extra 0 appended, n=819200
+C11   REJECT py=REJECT c=REJECT ok       declared n = 819201
+C12   REJECT py=REJECT c=REJECT ok       v[5] replaced by its float64 value
+C13   REJECT py=REJECT c=REJECT ok       integer-valued float token 12345.0
+C14   REJECT py=REJECT c=REJECT ok       string entry "123"
+C15   REJECT py=REJECT c=REJECT ok       boolean entry true
+C16   REJECT py=REJECT c=REJECT ok       null entry
+C17   REJECT py=REJECT c=REJECT ok       exponent token 1e3
+C18   REJECT py=REJECT c=REJECT ok       truncated gzip payload (first half)
+C19   REJECT py=REJECT c=REJECT ok       gzip trailer (CRC32+ISIZE) removed
+C20   REJECT py=REJECT c=REJECT ok       one byte flipped mid-stream
+C21   REJECT py=REJECT c=REJECT ok       sign-flipped vector, stale metadata
+C22   ACCEPT py=ACCEPT c=ACCEPT ok       sign-flipped vector, consistent metadata (C(-f)=C(f): valid)
+C23   REJECT py=REJECT c=REJECT ok       v[244112] += 1000000000000 toward the deciding knot, metadata stripped
+C24   ACCEPT py=ACCEPT c=ACCEPT ok       original heights, metadata stripped (only n, v_int)
+C25   ACCEPT py=ACCEPT c=ACCEPT ok       tiny v=[1], bound 2000000001/10^9
+C26   REJECT py=REJECT c=REJECT ok       tiny v=[1], bound exactly 2/1 (strict inequality)
+C27   REJECT py=REJECT c=REJECT ok       duplicate key n
+C28   REJECT py=REJECT c=REJECT ok       declared score_num + 1
+C29   REJECT py=REJECT c=REJECT ok       declared max_abs_v - 1
+R00a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=15 |v|<=9: bound = brute+1e-30
+R00b  REJECT py=REJECT c=REJECT ok       random N=15: bound = brute score exactly
+R01a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=9: bound = brute+1e-30
+R01b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R02a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=17 |v|<=1099511627776: bound = brute+1e-30
+R02b  REJECT py=REJECT c=REJECT ok       random N=17: bound = brute score exactly
+R03a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=24 |v|<=9: bound = brute+1e-30
+R03b  REJECT py=REJECT c=REJECT ok       random N=24: bound = brute score exactly
+R04a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R04b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R05a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=17 |v|<=2305843009213693952: bound = brute+1e-30
+R05b  REJECT py=REJECT c=REJECT ok       random N=17: bound = brute score exactly
+R06a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=6 |v|<=1099511627776: bound = brute+1e-30
+R06b  REJECT py=REJECT c=REJECT ok       random N=6: bound = brute score exactly
+R07a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=21 |v|<=1000000: bound = brute+1e-30
+R07b  REJECT py=REJECT c=REJECT ok       random N=21: bound = brute score exactly
+R08a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=1 |v|<=2305843009213693952: bound = brute+1e-30
+R08b  REJECT py=REJECT c=REJECT ok       random N=1: bound = brute score exactly
+R09a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=11 |v|<=9: bound = brute+1e-30
+R09b  REJECT py=REJECT c=REJECT ok       random N=11: bound = brute score exactly
+R10a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=16 |v|<=1099511627776: bound = brute+1e-30
+R10b  REJECT py=REJECT c=REJECT ok       random N=16: bound = brute score exactly
+R11a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=8 |v|<=9: bound = brute+1e-30
+R11b  REJECT py=REJECT c=REJECT ok       random N=8: bound = brute score exactly
+R12a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=13 |v|<=1000000: bound = brute+1e-30
+R12b  REJECT py=REJECT c=REJECT ok       random N=13: bound = brute score exactly
+R13a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R13b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R14a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=1099511627776: bound = brute+1e-30
+R14b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R15a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=4 |v|<=1099511627776: bound = brute+1e-30
+R15b  REJECT py=REJECT c=REJECT ok       random N=4: bound = brute score exactly
+R16a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=3 |v|<=1099511627776: bound = brute+1e-30
+R16b  REJECT py=REJECT c=REJECT ok       random N=3: bound = brute score exactly
+R17a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=20 |v|<=9: bound = brute+1e-30
+R17b  REJECT py=REJECT c=REJECT ok       random N=20: bound = brute score exactly
+R18a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=14 |v|<=1099511627776: bound = brute+1e-30
+R18b  REJECT py=REJECT c=REJECT ok       random N=14: bound = brute score exactly
+R19a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=15 |v|<=2305843009213693952: bound = brute+1e-30
+R19b  REJECT py=REJECT c=REJECT ok       random N=15: bound = brute score exactly
+R20a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=23 |v|<=9: bound = brute+1e-30
+R20b  REJECT py=REJECT c=REJECT ok       random N=23: bound = brute score exactly
+R21a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=1099511627776: bound = brute+1e-30
+R21b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R22a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=12 |v|<=2305843009213693952: bound = brute+1e-30
+R22b  REJECT py=REJECT c=REJECT ok       random N=12: bound = brute score exactly
+R23a  ACCEPT py=ACCEPT c=ACCEPT ok       random N=2 |v|<=1000000: bound = brute+1e-30
+R23b  REJECT py=REJECT c=REJECT ok       random N=2: bound = brute score exactly
+PASS  C: 29 named controls (25 must-reject, 4 must-accept): both verifiers give the expected verdict
+PASS  C: 48 random small differential controls: both verifiers match brute-force overlap-integral score exactly and enforce the strict bound
+INFO  total 99.4s
+BRIDGE_AND_CONTROLS=PASS

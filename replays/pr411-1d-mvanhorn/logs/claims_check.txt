@@ -1,0 +1,21 @@
+MATCH    kronecker_main.txt   N                          claimed=819200 computed=819200
+MATCH    kronecker_main.txt   MAX_ABS_V                  claimed=72057594037927928 computed=72057594037927928
+MATCH    kronecker_main.txt   S                          claimed=293206822196766257848 computed=293206822196766257848
+MATCH    kronecker_main.txt   SCORE_NUM                  claimed=1949516888592680059852669907037867980800 computed=1949516888592680059852669907037867980800
+MATCH    kronecker_main.txt   SCORE_DEN                  claimed=1343285009105095348743847474054775337361 computed=1343285009105095348743847474054775337361
+MATCH    kronecker_main.txt   DECIDING_KNOT_M            claimed=244112 computed=244112
+MATCH    kronecker_main.txt   ARGMAX_COUNT               claimed=1 computed=1
+MATCH    kronecker_main.txt   DECIDING_KNOT_C            claimed=76153003460651564837994918243666718 computed=76153003460651564837994918243666718
+MATCH    kronecker_main.txt   NEAR_MAX_ABS_1E-10_COUNT   claimed=735626 computed=735626
+MATCH    kronecker_main.txt   SCORE_LT_BOUND             claimed=TRUE computed=TRUE
+MATCH    c_ntt_main.txt       N                          claimed=819200 computed=819200
+MATCH    c_ntt_main.txt       MAX_ABS_V                  claimed=72057594037927928 computed=72057594037927928
+MATCH    c_ntt_main.txt       S                          claimed=293206822196766257848 computed=293206822196766257848
+MATCH    c_ntt_main.txt       SCORE_NUM                  claimed=1949516888592680059852669907037867980800 computed=1949516888592680059852669907037867980800
+MATCH    c_ntt_main.txt       SCORE_DEN                  claimed=1343285009105095348743847474054775337361 computed=1343285009105095348743847474054775337361
+MATCH    c_ntt_main.txt       DECIDING_KNOT_M            claimed=244112 computed=244112
+MATCH    c_ntt_main.txt       ARGMAX_COUNT               claimed=1 computed=1
+MATCH    c_ntt_main.txt       DECIDING_KNOT_C            claimed=76153003460651564837994918243666718 computed=76153003460651564837994918243666718
+MATCH    c_ntt_main.txt       NEAR_MAX_ABS_1E-10_COUNT   claimed=735626 computed=735626
+MATCH    c_ntt_main.txt       SCORE_LT_BOUND             claimed=TRUE computed=TRUE
+CLAIMS: ALL MATCH

@@ -1,0 +1,13 @@
+'Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OK THM Optim.BohrRadius.bohrRadius_lt_3028252794909876_div_10pow16: axioms=[propext, Classical.choice, Quot.sound], hasSorry=false
+OK THM Optim.BohrRadius.bohrRadius_lt_302825279490987594822_div_10pow21: axioms=[propext, Classical.choice, Quot.sound], hasSorry=false
+OK DEF Optim.BohrRadius.unitBidisc: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.IsSchur: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.HasBidiscCoefficients: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.finiteMajorant: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.IsBohrAdmissible: DefinitionSafety.safe
+OK DEF Optim.BohrRadius.bohrRadius: DefinitionSafety.safe
+C59A_PROOF_AUDIT_PASS

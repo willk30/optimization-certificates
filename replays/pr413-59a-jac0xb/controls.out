@@ -1,0 +1,41 @@
+==============================================================================
+controls.py -- red-team negative controls (zero floats)
+==============================================================================
+B01 [OK ] expect PASS got PASS: baseline main Herglotz -- margin >= +8.738645283283e-22
+B02 [OK ] expect PASS got PASS: baseline main Schur S=10^25 -- margin >= +1.747387758500e-46
+B03 [OK ] expect PASS got PASS: baseline compact Herglotz -- margin >= +2.729095984069e-17
+B04 [OK ] expect PASS got PASS: baseline compact Schur S=10^20 -- margin >= +5.454778986574e-37
+------------------------------------------------------------------------------
+C01 [OK ] expect FAIL got FAIL: main Herglotz, r = ...821/10^21 (10^-21 below claim, below r*) -- sum < 1 proven: sum-1 <= -4.396550034859e-21
+C02 [OK ] expect FAIL got FAIL: main finite Schur S=10^25, r = ...821/10^21 -- sum < 1 proven: sum-1 <= -8.793441367875e-46
+C03 [OK ] expect FAIL got FAIL: compact Herglotz, r = 3028252794909875/10^16 (below r*) -- sum < 1 proven: sum-1 <= -4.997504964779e-16
+C04 [OK ] expect FAIL got FAIL: compact finite Schur S=10^20, r = 3028252794909875/10^16 -- sum < 1 proven: sum-1 <= -9.995351227714e-36
+C05 [OK ] expect FAIL got FAIL: main Herglotz truncated at N=20 -- sum < 1 proven: sum-1 <= -1.291137015444e-10
+C06 [OK ] expect FAIL got FAIL: main finite Schur truncated at N=20 -- sum < 1 proven: sum-1 <= -2.582274030889e-35
+C07 [OK ] expect FAIL got FAIL: main Herglotz truncated at N=40 -- sum < 1 proven: sum-1 <= -6.417925907010e-21
+C08 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed +10^9 (T/L off by 1e-3) -- sum < 1 proven: sum-1 <= -3.666509985330e-8
+C09 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed -10^9 -- sum < 1 proven: sum-1 <= -3.672443930991e-8
+C10 [OK ] expect FAIL got FAIL: main Herglotz, T perturbed +10^6 (T/L off by 1e-6) -- sum < 1 proven: sum-1 <= -3.669470929643e-14
+C11 [OK ] expect FAIL got FAIL: main finite Schur, T perturbed +10^6 -- sum < 1 proven: sum-1 <= -7.338941859321e-39
+C12 [OK ] expect FAIL got FAIL: main Herglotz, L and T swapped (T/L -> L/T) -- sum < 1 proven: sum-1 <= -8.816193429739e-3
+C13 [OK ] expect FAIL got FAIL: main Herglotz, T = 0 (degenerate P/Q = U/V) -- sum < 1 proven: sum-1 <= -1.312786577519e-1
+C14 [OK ] expect FAIL got FAIL: flipped sign in P: P = LU - iTV -- normalization h00 = P00/Q00 != 1
+C15 [OK ] expect FAIL got FAIL: flipped sign in P: f_S Schur property -- not Schur: exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2') with |num|^2-|den|^2 = 6870676152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C16 [OK ] expect FAIL got FAIL: flipped sign in Q: Q = LV - iTU -- normalization h00 = P00/Q00 != 1
+C17 [OK ] expect FAIL got FAIL: flipped sign in Q: f_S Schur property -- not Schur: exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2') with |num|^2-|den|^2 = 6870676152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C18 [OK ] expect FAIL got FAIL: negative S = -10^25 -- S<=0: not Schur; exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2'): |num|^2-|den|^2 = 34058176152986454360367551093750000000000000000000 (>= 0, so |f| >= 1)
+C19 [OK ] expect FAIL got FAIL: S = 0 -- S<=0: not Schur; exact violation at z=('-3/4', '-1/2'), w=('-3/4', '-1/2'): |num|^2-|den|^2 = 0 (>= 0, so |f| >= 1)
+C20 [OK ] expect FAIL got FAIL: S too small: S = 10^3 at claimed r (second-order term dominates) -- sum < 1 proven: sum-1 <= -3.403107748637e-6
+C21 [OK ] expect FAIL got FAIL: S = 10^20 at main r (margin 8.7e-22 too small for O(1/S^2)) -- sum < 1 proven: sum-1 <= -3.238208658215e-40
+C22 [OK ] expect FAIL got FAIL: main Herglotz, r = 3/10 -- sum < 1 proven: sum-1 <= -1.481290345173e-2
+X01 [OK ] exact identity for flipped P: 4Re(conj(Q)P') == 2(L^2-T^2)*form (negative since T>L): True
+------------------------------------------------------------------------------
+Informational: rigorous root brackets r_H(L,T) (sum_{n>=1}|h| r^n = 1), L = 10^12:
+   T = T0-10000: r_H in [0.302825279490987595518102293, 0.302825279490987595518102293]
+   T = T0-100: r_H in [0.302825279490987594821904095, 0.302825279490987594821904095]
+   T = T0+0: r_H in [0.302825279490987594821834194, 0.302825279490987594821834194]
+   T = T0+100: r_H in [0.302825279490987594821903541, 0.302825279490987594821903541]
+   T = T0+10000: r_H in [0.302825279490987595518046857, 0.302825279490987595518046857]
+==============================================================================
+22/22 must-fail controls rejected; baselines accepted.
+VERDICT controls: ALL CONTROLS BEHAVE AS EXPECTED
