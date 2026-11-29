@@ -1,0 +1,147 @@
+import C94
+
+/-!
+# Proof audit for the C94 formalization
+
+`lake env lean ProofAudit.lean` prints the axioms of every main theorem.  Every line must be
+a subset of `[propext, Classical.choice, Quot.sound]` (or "does not depend on any axioms");
+in particular no `sorryAx` and no `Lean.ofReduceBool` (i.e. no `native_decide`).
+-/
+
+#print axioms C94.OnlineAlg.asymptoticRatio_le_of_additive
+#print axioms C94.OnlineAlg.asymptoticRatio_le_of_exists
+#print axioms C94.OnlineAlg.pack_perm
+#print axioms C94.volume_le_OPT
+#print axioms C94.OPT_le
+#print axioms C94.OPT_spec
+#print axioms C94.v4_feasible
+#print axioms C94.v4_isPacking
+#print axioms C94.step_good
+#print axioms C94.good_dispatch
+#print axioms C94.ContOK.load_le
+#print axioms C94.BinOK.load_le
+#print axioms C94.Table.WF.cls_spec
+#print axioms C94.Table.WF.band_spec
+#print axioms C94.sep_step
+#print axioms C94.v4_sep
+#print axioms C94.exists_separating_threshold
+#print axioms C94.v4_threshold
+#print axioms C94.ContOK.res_pos
+#print axioms C94.chargeOf_mono_pos
+#print axioms C94.pair_charge_ge_one
+#print axioms C94.chargeOf_lonePos
+#print axioms C94.chargeOf_loneNeg
+#print axioms C94.v4_cost_le_charge
+#print axioms C94.v4_cost_le_charge_exists
+#print axioms C94.quota_exists
+#print axioms C94.quota_step
+#print axioms C94.sum_dev_eq_zero
+#print axioms C94.pool_charge_bound
+#print axioms C94.small_class_deficit
+#print axioms C94.tiny_count_feasible
+#print axioms C94.tiny_vol_feasible
+#print axioms C94.tiny_count_closed
+#print axioms C94.tiny_vol_closed
+#print axioms C94.tiny_band_deficit
+#print axioms C94.LCInv.step
+#print axioms C94.LCInv.consequences
+#print axioms C94.basic_large_deficit
+#print axioms C94.chooseType_mem
+#print axioms C94.chooseType_spec
+#print axioms C94.qinv_step
+#print axioms C94.v4_quota
+#print axioms C94.v4_large_quota
+#print axioms C94.v4_small_dev
+#print axioms C94.v4_tiny_dev
+#print axioms C94.threshold_bracket
+#print axioms C94.suffix_counts
+#print axioms C94.threshold_potential
+#print axioms C94.anchor_small_charge
+#print axioms C94.costly_pairs_le
+#print axioms C94.anchor_charge
+#print axioms C94.anchor_cover
+#print axioms C94.eligible_contains_mid
+#print axioms C94.eligible_unique
+#print axioms C94.anchor_beta_range
+#print axioms C94.pricing_core
+#print axioms C94.pricing_bound
+#print axioms C94.bin_weight_le_of_pricing
+#print axioms C94.weighting_master
+#print axioms C94.master_from_pricing
+#print axioms C94.v4_certified_components
+#print axioms C94.Harmonic3.feasible
+#print axioms C94.Harmonic3.charge
+#print axioms C94.Harmonic3.bin_bound
+#print axioms C94.Harmonic3.competitive
+#print axioms C94.Binding.R_lt
+#print axioms C94.Binding.R_gt
+#print axioms C94.Binding.R_clears
+#print axioms C94.Binding.class612_charges
+#print axioms C94.Binding.class612_weight
+#print axioms C94.Binding.class869_charges
+#print axioms C94.Binding.class869_weight
+#print axioms C94.Binding.shares_sum_one
+#print axioms C94.Binding.pattern_volume
+#print axioms C94.Binding.pattern_strict
+#print axioms C94.Binding.pattern_weight
+#print axioms C94.Binding.pattern_weight'
+#print axioms C94.Binding.threshold_in_row
+#print axioms C94.Binding.bin_load
+#print axioms C94.Binding.bin_classes
+#print axioms C94.Binding.bin_weight
+#print axioms C94.Binding.bin_gap
+#print axioms C94.Cert.checkB_ok
+#print axioms C94.Cert.checkLarge_ok
+#print axioms C94.Cert.checkSmall_ok
+#print axioms C94.Cert.checkRows_ok
+#print axioms C94.Cert.checkC_ok
+#print axioms C94.Cert.checkTiny_ok
+#print axioms C94.Cert.tbl_WF
+#print axioms C94.Cert.c94_feasible
+#print axioms C94.Cert.c94_isPacking
+#print axioms C94.Cert.c94_components
+#print axioms C94.Cert.row612
+#print axioms C94.Cert.row869
+#print axioms C94.Cert.bounds_binding
+#print axioms C94.Cert.binding_classes
+
+-- G1: trace-level accounting (new)
+#print axioms C94.stepD_dispatch
+#print axioms C94.placeD_placeOrd
+#print axioms C94.vok_step
+#print axioms C94.ctr_step
+#print axioms C94.opn_step
+#print axioms C94.lc_step
+#print axioms C94.ainv_step
+#print axioms C94.v4_ainv
+#print axioms C94.xz_step
+#print axioms C94.suffix_xz
+#print axioms C94.weight_views
+#print axioms C94.pool_decomp
+#print axioms C94.huge_pool
+#print axioms C94.small_pool
+#print axioms C94.tiny_pool
+#print axioms C94.basic_pool
+#print axioms C94.anchor_pool
+#print axioms C94.Table.WF.tiny_closed
+#print axioms C94.isThr_unique
+#print axioms C94.thr_weight
+#print axioms C94.earn_le
+#print axioms C94.bin_ineq
+#print axioms C94.nL_le_run
+#print axioms C94.thr_bound
+#print axioms C94.v4_accounting
+#print axioms C94.v4_accounting_exists
+#print axioms C94.v4_master
+-- published table: kernel checks and unconditional accounting
+#print axioms C94.Cert.checkL_ok
+#print axioms C94.Cert.Lsmall_eq
+#print axioms C94.Cert.Lsmall_sum_le
+#print axioms C94.Cert.checkTA_ok
+#print axioms C94.Cert.talphaT_ge
+#print axioms C94.Cert.tinyB_ge
+#print axioms C94.Cert.ttypes_card
+#print axioms C94.Cert.c94_constant_le_7015
+#print axioms C94.Cert.c94_accounting
+#print axioms C94.Cert.c94_accounting_exists
+#print axioms C94.Cert.c94_master
