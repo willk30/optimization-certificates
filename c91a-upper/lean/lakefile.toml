@@ -1,0 +1,10 @@
+name = "c91_lfrontier"
+defaultTargets = ["C91"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "C91"

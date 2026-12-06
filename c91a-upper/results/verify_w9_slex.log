@@ -1,0 +1,16 @@
+# SHA-256 of cert_u64_w9_slex.bin:
+5f80ab12b9d269306d04fd70780500d3baf414ff2d204eb17614ae729fe213d9  /Users/willk30/.t3/scratch/2026-11-26-find-some-open-problems-that-63ce066d/edit_dist_91a/cert_u64_w9_slex.bin
+
+# verify_u64 (28 threads, --negative-controls):
+VERIFY PASS [/Users/willk30/.t3/scratch/2026-11-26-find-some-open-problems-that-63ce066d/edit_dist_91a/cert_u64_w9_slex.bin]: w=9 mode=3 sorted=1 N=2431650977 S=10000000 gap=2995553 rat=2995553/10000000 UB_9dp=0.299555300 min_slack=0 tight=2376 time=50.34s
+  NC1 (gap - 1): rejected=YES (Bellman inequality violated (lhs > rhs))
+  NC2 (v[tight] - 1 at 2431116561): rejected=YES (Bellman inequality violated (lhs > rhs))
+  NC3 (v[child_of_tight] + 1 at 1520803136): rejected=YES (Bellman inequality violated (lhs > rhs))
+  NC4 (flip strict_lex at 0): rejected=YES (Bellman inequality violated)
+  NC5 (drop reachable state 1520803136): rejected=YES (Closure violation: missing successor)
+  NC6 (drop s_empty at 2431650976): rejected=YES (Initial state s_empty missing)
+Negative controls passed: 6/6
+
+# raw_audit_u64:
+RAW DP AUDIT [/Users/willk30/.t3/scratch/2026-11-26-find-some-open-problems-that-63ce066d/edit_dist_91a/cert_u64_w9_slex.bin]: steps=62500 corner_viol=0 leg_viol=0 uninit_err=0 min_slack=0 exact_hits=61591
+STREAM MC (20 x 1M = 20M steps): mean=0.299434 +- 0.000089 vs UB=0.299555 (z=-1.36)
