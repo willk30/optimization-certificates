@@ -1,0 +1,1 @@
+CC0 1.0 Universal. To the extent possible under law, Manan Gupta has waived all copyright and related rights to the set list and certificate data in this repository. The code is released under the MIT License.
