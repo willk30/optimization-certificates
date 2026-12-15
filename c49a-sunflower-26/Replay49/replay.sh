@@ -8,3 +8,4 @@ trap 'rm -rf "$out"' EXIT
 python3 -B verify.py "$out/triples"
 python3 -B ceiling.py
 python3 -B history.py
+python3 -B edge_bound.py

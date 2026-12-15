@@ -11,7 +11,7 @@ root = Path(sys.argv[1]) if len(sys.argv) > 1 else here / "../Replay49"
 text = (here / "Data.lean").read_text()
 words = {int(k): list(map(int, ns.split(","))) for k, ns in
          re.findall(r"^def w(\d+) : List ℕ := \[([\d, ]+)\]$", text, re.M)}
-assert set(words) == set(range(127))
+assert set(words) == set(range(120))
 edges = {}
 for line in (root / "edges26.txt").read_text().splitlines():
     i,j,label=map(int,line.split())
@@ -30,5 +30,5 @@ for i, j, chunk in re.findall(r"^  \| (\d+), (\d+) => \[(.+)\]$", text, re.M):
         actual.extend(lo + (x << 4) + (y << 14) for x, y in product(words[m], words[h]))
     assert sorted(actual) == edges[key] == sorted(set(edges[key])), key
     count += len(actual)
-assert seen == set(edges) and count == 1347136 and boxes == 1554
+assert seen == set(edges) and count == 1347397 and boxes == 1550
 print("PASS", count, "edge-word pairs in", boxes, "boxes across", len(seen), "edges")

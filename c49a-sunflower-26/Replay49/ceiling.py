@@ -33,14 +33,14 @@ def main():
     # Verify directly. Rounding in the search carries no proof obligation.
     assert min(v)>0
     d=10**20
-    upper=157059527326110261410+1
+    upper=157059538467948451354+1
     lhs=step(v)
 
     # Even states 40,42,... see only the periodic tail, unlike state 38.
     even=(size[13]+size[7])*v[-2]+(size[14]+size[8])*v[-1]
     while not (all(y*d**24 < upper**24*x for x,y in zip(v,lhs)) and even*d**24 < upper**24*v[-2]):
         upper+=1
-        if upper>157059527326110271410: raise ValueError("tail vector insufficient")
+        if upper>157059538467948461354: raise ValueError("tail vector insufficient")
     # All subsequent odd states use the same inequality as state 39.
     # Removing outgoing edges at any truncation can only reduce the left side.
 

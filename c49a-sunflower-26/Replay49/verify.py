@@ -112,12 +112,12 @@ def restriction(groups,e,C):
         w=groups[e[i,j]]
         digest.update(''.join(str(x)+'\n' for x in w).encode())
         M[i][j]=len(w)
-    assert digest.hexdigest()=='ce531c5b1984db2ad35a1714d84e5a8ba0483f159216219ff7311ef25bea3811'
-    assert rate.floor_rate(M,10**20)==157059519291022962708
+    assert digest.hexdigest()=='ca542ac6022e82ef953f4a8295e3f01fc1862767c23d29fb00d11a1014cd3d84'
+    assert rate.floor_rate(M,10**20)==157059529690612095756
     labels=[e[k] for k in keys]
     lines=''.join('%d %d %d %d\n'%(i,j,k,C[labels[i],labels[j],labels[k]])
                   for i,j,k in product(range(len(keys)),repeat=3))
-    assert sha256(lines.encode()).hexdigest()=='8026130b59b4c6525356488fd3b758fe8082cabe4702076be56cf7c810b4ac74'
+    assert sha256(lines.encode()).hexdigest()=='6fdb279f27248072fdfa903a69ed1c0231c207d1a9f9ffa626fc627f95e5a4e4'
     print('All 12 edges and 1728 ordered counts match the four-state restriction.')
 
 def ordered_closure(n,edges,sizes,C):
@@ -180,7 +180,7 @@ def main():
     M4=[[sizes[edges4[i,j]] if (i,j) in edges4 else 0 for j in range(4)] for i in range(4)]
     print('Four-state restriction, floor',rate.floor_rate(M4,10**20),'/ 10^20')
     rate.witness(M4,rate.floor_rate(M4,10**20),10**20)
-    for n,ne,h,p in [(20,79,660,157059527326110248686),(26,100,1365,157059527326110261410)]:
+    for n,ne,h,p in [(20,79,660,157059538467948437542),(26,100,1365,157059538467948451354)]:
         e=graph(n)
         assert len(e)==ne and set(e.values())==set(range(28))
         restriction(groups,e,C)

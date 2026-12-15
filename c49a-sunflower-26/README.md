@@ -1,8 +1,8 @@
 # 49a. A 26-state construction for sunflower-free families
 
-The construction gives **$C_{49} > 1.57059527326110261410$**. The [Lean theorem](Walk49/Result.lean) also gives more than $1.57059527326110261410^n$ sets for every sufficiently large $n$. The [restatement](Walk49/Audit.lean) checks the bound against fresh definitions of a sunflower-free family and its growth rate.
+The construction gives **$C_{49} > 1.57059538467948451354$**. The [Lean theorem](Walk49/Result.lean) also gives more than $1.57059538467948451354^n$ sets for every sufficiently large $n$. The [restatement](Walk49/Audit.lean) checks the bound against fresh definitions of a sunflower-free family and its growth rate.
 
-This version uses Manan Gupta's list of 2,744 words on the edge from state 2 to state 0. It adds 114 words to the original four-state list and removes five. The 26-state extension uses that list without further changes.
+An integer program found a list of 3,005 words for the edge from state 2 to state 0. It adds 315 words to Manan Gupta's list and removes 54. All other lists agree with the 26-state construction using his exchange.
 
 ## Replay the integer checks
 
@@ -12,13 +12,13 @@ Start in this directory with Python 3.9 or later and a C++17 compiler. Keep Pyth
     sh Replay49/replay.sh
     python3 -B Walk49/compare_words.py
 
-The C++ and Python counters work from opposite ends of each mask. They compare all 21,952 ordered label triples. The checker then tests the state transitions, the rate and deliberately broken inputs. The last command expands 1,554 Cartesian products and compares all 1,347,136 edge-word pairs in the Lean data with the raw lists.
+The C++ and Python counters work from opposite ends of each mask. They compare all 21,952 ordered label triples. The checker then tests the state transitions, the rate and deliberately broken inputs. The last command expands 1,550 Cartesian products and compares all 1,347,397 edge-word pairs in the Lean data with the raw lists.
 
 | States | Edges | Strict lower bound |
 | --- | --- | --- |
-| 4 | 12 | 1.57059519291022962708 |
-| 20 | 79 | 1.57059527326110248686 |
-| 26 | 100 | 1.57059527326110261410 |
+| 4 | 12 | 1.57059529690612095756 |
+| 20 | 79 | 1.57059538467948437542 |
+| 26 | 100 | 1.57059538467948451354 |
 
 The smaller graphs use the same lists. The [history check](Replay49/history.py) reconstructs the original four-state result and Gupta's exchange and checks both sets of 1,728 counts against their published hashes.
 
@@ -33,6 +33,10 @@ Use Lean 4.36.0 and the Mathlib revision in [lakefile.toml](Walk49/lakefile.toml
 With those dependencies already on `LEAN_PATH`, run `sh replay.sh` from `Walk49`. The script compiles all 43 modules into a fresh directory and checks the axiom lists of five key theorems. It runs one module at a time by default. On a machine with ample memory, `PARALLEL=3 JOBS=2` enables concurrent checks.
 
 Lean proves the 26-state lower bound using kernel reduction. The [proof notes](PROOF.md) describe which additional checks run outside Lean.
+
+## The limit on one edge
+
+[The matching certificate](Replay49/matching.txt) proves that 3,005 is the maximum size of this list with the other eleven four-state edges fixed, the same endpoint bits, and the requirement that compatible accepted triples of walks be identical. This separate integer check leaves open changes on several edges and other constructions. See the [argument](PROOF.md#one-edge-upper-bound).
 
 ## Construction and credit
 

@@ -18,13 +18,13 @@ A second test follows incoming edges without sorting, starting at every compatib
 
 ## From counts to growth
 
-Let $M_{ij}$ be the number of words on edge $i$ to $j$, or zero for a missing edge. Let $u$ indicate the two endpoint states. The family has size $u^T M^k u$. For the 26-state graph set $q=157059527326110261410/10^{20}$.
+Let $M_{ij}$ be the number of words on edge $i$ to $j$, or zero for a missing edge. Let $u$ indicate the two endpoint states. The family has size $u^T M^k u$. For the 26-state graph set $q=157059538467948451354/10^{20}$.
 
 [Vector.lean](Walk49/Vector.lean) checks $Mw \geq \rho w$ and [Growth.lean](Walk49/Growth.lean) checks $q^{24}<\rho$ using rational arithmetic. Here $w_1=10^{38}$ and each entry is at most $10^{38}$. Every state can reach an allowed endpoint in exactly six steps, so $M^6u \geq w/10^{38}$. Multiplying by $M^k$ gives at least $\rho^k$ accepted walks at length $k+6$. The fixed overhead disappears in the exponential rate.
 
 ### Finite integer witness
 
-The separate [integer replay](Replay49/rate.py) starts with $A_0=\lfloor 10^{80}M/q^{24}\rfloor$ and iterates $A_{r+1}=\lfloor A_r^2/10^{80}\rfloor$ entrywise. These roundings give lower bounds. At $r=62$ the witness has $u^T A_r u>1.01\cdot 10^{80} q^2$. Taking Cartesian powers on disjoint grounds preserves the strong property proved above. This gives another strict lower bound without computing eigenvalues numerically.
+The separate [integer replay](Replay49/rate.py) starts with $A_0=\lfloor 10^{80}M/q^{24}\rfloor$ and iterates $A_{r+1}=\lfloor A_r^2/10^{80}\rfloor$ entrywise. These roundings give lower bounds. At $r=64$ the witness has $u^T A_r u>1.01\cdot 10^{80} q^2$. Taking Cartesian powers on disjoint grounds preserves the strong property proved above. This gives another strict lower bound without computing eigenvalues numerically.
 
 ## Finite proof in Lean
 
@@ -36,4 +36,24 @@ The separate [integer replay](Replay49/rate.py) starts with $A_0=\lfloor 10^{80}
 
 ### Bounding the tail
 
-The script constructs a positive vector on states 0 through 39, then repeats entries 38 and 39 forever. It checks every initial row, the forward step at 39 and the one additional even row needed for the periodic part. For $U=157059527326110261417/10^{20}$ every row satisfies $(Mv)_i < U^{24}v_i$. Truncation only removes nonnegative terms. Thus every finite extension of this form has rate below $U$, within $7\cdot10^{-20}$ of the displayed lower bound. Changing the transition pattern or the word lists lies outside this calculation. The ceiling is a separate integer computation and does not enter the Lean theorem.
+The script constructs a positive vector on states 0 through 39, then repeats entries 38 and 39 forever. It checks every initial row, the forward step at 39 and the one additional even row needed for the periodic part. For $U=157059538467948451361/10^{20}$ every row satisfies $(Mv)_i < U^{24}v_i$. Truncation only removes nonnegative terms. Thus every finite extension of this form has rate below $U$, within $7\cdot10^{-20}$ of the displayed lower bound. Changing the transition pattern or the word lists lies outside this calculation. The ceiling is a separate integer computation and does not enter the Lean theorem.
+
+## One-edge upper bound
+
+Fix the other eleven edges in the four-state restriction. Keep the two endpoint bits and require any compatible triple of accepted walks of equal length to be three copies of one labeled walk. Any violation in this restriction is also a violation in the extended graph. The following argument requires neither an assumed invariant nor the optimizer.
+
+### Fixed paths
+
+Remove edge $(2,0)$. Follow compatible triples forward from the possible first bits and backward from the possible last bits. These searches each reach 12 sorted state triples. Sorting is safe because the three walks can be permuted together. A step between these sets can be placed between a compatible prefix and suffix. The three walks then have equal length.
+
+### Single words
+
+Take a word on $(2,0)$ and two fixed edges. If their sources are forward reachable and their destinations are backward reachable, any compatible choice of words violates the requirement. The walks differ on at least one edge. For fixed masks $a,b$, a compatible third mask includes their common ones and excludes every bit where they disagree. The remaining bits are free. Two copies of the new word and one fixed word also give a violation if the new word is a subset of the fixed one and the state test holds.
+
+### Disjoint pairs
+
+[The checker](Replay49/edge_bound.py) marks the excluded words among all $2^{24}$ masks. Exactly 4,148 remain. In each of [1,143 disjoint pairs](Replay49/matching.txt), keeping both words would create a compatible triple with a fixed edge or a second copy of one word. The checker verifies a witness and the state test for each pair. At most $4,148-1,143=3,005$ words can remain. The [new list](Replay49/5.txt) attains this bound.
+
+### How the list was found
+
+The search used one binary variable for each surviving word on the return edge of the full graph. A conflicting pair gave a constraint $x_i+x_j\leq 1$. A conflicting triple gave $x_i+x_j+x_k\leq 2$. HiGHS maximized the number of selected words. The feasibility and matching checks use the resulting lists alone. The one-edge upper bound is a computational supplement to the Lean lower bound.

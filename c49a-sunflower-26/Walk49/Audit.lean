@@ -13,9 +13,9 @@ noncomputable def largest (n : ℕ) : ℕ :=
   sSup {k : ℕ | ∃ s : Finset (Finset (Fin n)), free s ∧ s.card = k}
 
 theorem restated :
-    (157059527326110261410 : ℝ) / 100000000000000000000 <
+    (157059538467948451354 : ℝ) / 100000000000000000000 <
       Filter.limsup (fun n : ℕ => (largest n : ℝ) ^ ((n : ℝ)⁻¹)) Filter.atTop ∧
-    ∀ᶠ n : ℕ in Filter.atTop, ((157059527326110261410 : ℝ) / 100000000000000000000) ^ n <
+    ∀ᶠ n : ℕ in Filter.atTop, ((157059538467948451354 : ℝ) / 100000000000000000000) ^ n <
       (largest n : ℝ) := by
   have h := Walk49.stack_bound
   rw [show (10:ℝ)^20 = 100000000000000000000 by norm_num] at h

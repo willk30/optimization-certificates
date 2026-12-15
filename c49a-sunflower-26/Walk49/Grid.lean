@@ -33,7 +33,7 @@ structure Bucket (α : Type) where
   answers : ℕ
 deriving DecidableEq
 
-def chunk {α : Type} (x y : Bucket α) := (x.answers >>> y.offset) &&& (2^1554-1)
+def chunk {α : Type} (x y : Bucket α) := (x.answers >>> y.offset) &&& (2^1550-1)
 def scan {α : Type} (fs : List (Bucket α)) (p : α → Bool) : ℕ :=
   unionOf (fun f => if p f.val then f.members else 0) fs
 
