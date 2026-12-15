@@ -1,0 +1,27 @@
+Erdos36LowerBound (C_1b >= 0.3806364264)
+Copyright 2026 Sonny and The Erdos36LowerBound Authors.
+
+This work is a derivative work licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Upstream Attribution:
+- Built upon the Apache-2.0 Lean 4.36.0 formalization by J. P. Samar ([Sam2026i],
+  `https://github.com/jsamar/erdos36-lower-bound-lean4`), which established
+  C_1b >= 38063623 / 100000000 = 0.38063623 using the 16-leaf Pure-h dual SDP
+  architecture, random-offset binning, exact integer Kronecker-Gershgorin PSD
+  kernel reduction, and Regime III Moser variance bound.
+- Prior lower-bound milestones and problem formulation:
+  - P. Erdos (1955), minimum overlap problem (Erdos Problem #36).
+  - L. Moser (1959), variance lower bound method.
+  - J. K. Haugland ([H2016], 1996, 2016), existence of the limit and upper bounds.
+  - E. P. White ([W2022], 2022), lower bound 0.379005.
+  - N. Umaru ([Uma2026], PALOMAR-2026-12-05-000043), Lean 4 lower bound 0.380580.
+  - J. P. Samar ([Sam2026i], 2026), Lean 4 lower bound 0.38063623.
+  - Sonny ([Son2026], [Son2026b], 2026), Fourier-Parseval Wirtinger periodic
+    variance tightening (`5/12` vs `2/3` in `WirtingerVariance.lean`, wired into
+    `RandomOffsetBridge.lean`, `CertKernel.lean`, `PureHSoundness.lean`, and
+    re-factored `Leaf0Data.lean`), raising the kernel-verified lower bound to
+    3806364264 / 10000000000 = 0.3806364264.
+- Verbatim problem definitions (`Overlap`, `MaxOverlap`, `M`, `MinOverlapQuotient`,
+  and `erdos_36.variants.lower`) from `google-deepmind/formal-conjectures`
+  (`FormalConjectures/ErdosProblems/36.lean`).
