@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 Corollary Labs
+Copyright (c) 2026 QUANTÆGIS
+Copyright (c) 2026 Lucas (Luke) Ivers
+Copyright (c) 2026 Ethan Nathaniel Lee
+Copyright (c) 2026 Andrew Barisser
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+construction.json is derived from parent/witness.json, the reflection mix of version 1.2.0 of this deposit
+proposed by GitHub user kantrarian in a comment on teorth/optimizationproblems pull request 754 (recomputed
+here from parent/v1.2.0.json). Version 1.2.0 is derived from parent/barisser2026-pr759.json (Andrew Barisser,
+gist barisser/1191bb913ef9d715a1ca25bb0e6edbf1 at revision 700e541, which carries this MIT licence text),
+which derives from version 1.0.0 of this deposit (Zenodo 10.5281/zenodo.25139347), which derives from
+parent/ivers2026b-v7.json (Lucas (Luke) Ivers, Zenodo 10.5281/zenodo.25130509, version 7, licence MIT as
+stated on that record), which derives from the QUANTÆGIS and Corollary Labs witnesses (MIT, notice retained
+in UPSTREAM-MIT.txt).

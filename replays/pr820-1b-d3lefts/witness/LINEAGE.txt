@@ -1,0 +1,11 @@
+construction.json is derived from parent/witness.json (Lucas (Luke) Ivers, Zenodo 10.5281/zenodo.25130509,
+version 7, licence MIT as stated on that record), which derives from the QUANTÆGIS and Corollary Labs
+witnesses (MIT, notice retained in UPSTREAM-MIT.txt).
+
+This file refines Andrew Barisser's 54,784-cell witness (teorth/optimizationproblems PR 759, gist barisser/1191bb913ef9d715a1ca25bb0e6edbf1 at 700e541, MIT), which refines Ethan Nathaniel Lee's v1.0.0 (Zenodo 10.5281/zenodo.25139347).
+
+This file refines the reflection mix of version 1.2.0 of this deposit proposed by GitHub user kantrarian in a comment on teorth/optimizationproblems pull request 754 (parent/witness.json).
+
+---
+
+runs/best_54784.json (sha256 ace4ba078dd8f05d57b62a6217dd932149934cc3b957da03c01988e499d2db09) refines construction.json of Ethan Nathaniel Lee, Zenodo 10.5281/zenodo.25204220 (v1.3.0, teorth/optimizationproblems PR 817, sha256 07de0775d6bcfb9c5fa12bd518dfd92abbc60ced99746d23f7b9350b95a57bb4), by heights-only changes on the same grid.

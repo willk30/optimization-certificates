@@ -1,0 +1,40 @@
+cff-version: 1.3.0
+message: "If you use this witness, please cite this deposit and the witnesses it refines."
+type: software
+title: "An upper bound C <= 0.380854886984108345 for the Erdős minimum overlap constant"
+authors:
+  - name: "Ethan Nathaniel Lee"
+version: 1.3.0
+license: MIT
+references:
+  - type: generic
+    title: "Reflection mix of version 1.2.0 (comment on teorth/optimizationproblems pull request 754)"
+    authors:
+      - name: "kantrarian"
+    url: "https://github.com/teorth/optimizationproblems/pull/754"
+  - type: dataset
+    title: "Erdős minimum overlap, an upper bound for C1b (54,784 cells)"
+    authors:
+      - name: "Andrew Barisser"
+    url: "https://gist.github.com/barisser/1191bb913ef9d715a1ca25bb0e6edbf1/700e541"
+    license: MIT
+  - type: dataset
+    title: "Erdős minimum overlap upper-bound witness, 6,848 cells (v7)"
+    authors:
+      - name: "Lucas (Luke) Ivers"
+    doi: 10.5281/zenodo.25130509
+    license: MIT
+  - type: software
+    title: "erdos-minimum-overlap"
+    authors:
+      - name: "QUANTÆGIS"
+    repository-code: "https://github.com/quantaegis-research/erdos-minimum-overlap"
+    commit: 97bf27abfaec021f64261efa9eeb62ecc5b39d09
+    license: MIT
+  - type: software
+    title: "Erdős minimum overlap: verified upper and lower bounds for C_5"
+    authors:
+      - name: "Corollary Labs Optimization Swarm"
+    version: 1.1.0
+    repository-code: "https://github.com/corollarylabs/erdos-minimum-overlap-c5"
+    license: MIT
